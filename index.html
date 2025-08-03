@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Productivity & Cost Optimizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="flex justify-center mb-4">
+                <svg class="w-16 h-16 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                </svg>
+            </div>
+            <h1 class="text-4xl font-bold text-gray-900 mb-2">
+                Staff Productivity & Cost Optimizer
+            </h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Discover how much money your company is losing to operational inefficiencies and see your potential savings in under 2 minutes.
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+            <!-- Input Form -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-900 mb-6 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.196-2.121M9 20H4v-2a3 3 0 015.196-2.121m4.804 0a3 3 0 015.196 2.121M9 20h8v-2a3 3 0 00-2.121-5.196m0 0A3 3 0 009 9m0 0a3 3 0 006 0m-6 0h.01M15 9h.01"></path>
+                    </svg>
+                    Your Current Operations
+                </h2>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">
+                            Number of Employees
+                        </label>
+                        <input
+                            type="number"
+                            id="employees"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            placeholder="50"
+                        />
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">
+                            Average Annual Salary ($)
+                        </label>
+                        <input
+                            type="number"
+                            id="avgSalary"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            placeholder="65000"
+                        />
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">
+                            Hours per Week (Standard)
+                        </label>
+                        <input
+                            type="number"
+                            id="hoursPerWeek"
+                            value="40"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            placeholder="40"
+                        />
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">
+                            Actual Productive Hours per Week
+                        </label>
+                        <input
+                            type="number"
+                            id="productiveHours"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            placeholder="28"
+                        />
+                        <p class="text-xs text-gray-500 mt-1">
+                            Time spent on core work tasks (excluding meetings, admin, breaks)
+                        </p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">
+                            Average Overtime Hours per Week
+                        </label>
+                        <input
+                            type="number"
+                            id="overtimeHours"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            placeholder="5"
+                        />
+                    </div>
+
+                    <button
+                        onclick="calculateOptimization()"
+                        class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center justify-center"
+                    >
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                        Calculate My Savings Potential
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div id="resultsContainer">
+                    <div class="flex items-center justify-center h-full text-gray-500">
+                        <div class="text-center">
+                            <svg class="w-16 h-16 mx-auto mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                            <p class="text-lg">Enter your data to see results</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Value Proposition -->
+        <div id="valueProposition" class="mt-12 bg-white rounded-xl shadow-lg p-8 text-center" style="display: none;">
+            <h2 class="text-2xl font-semibold text-gray-900 mb-4">
+                Ready to Turn These Insights Into Reality?
+            </h2>
+            <p class="text-gray-600 mb-6 max-w-3xl mx-auto">
+                This calculator shows you the potential - but achieving these savings requires the right roadmap and implementation plan. 
+                Get your custom Operations Efficiency Assessment Report with specific, actionable recommendations for your business.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="showEmailCapture()" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                    Get My Custom Assessment Report
+                </button>
+                <button class="border border-blue-600 text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors">
+                    Learn More About Our Solutions
+                </button>
+            </div>
+        </div>
+
+        <!-- Email Capture Modal -->
+        <div id="emailModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4" style="display: none;">
+            <div class="bg-white rounded-xl p-8 max-w-md w-full">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Get Your Custom Assessment Report</h3>
+                <p class="text-gray-600 mb-6">Enter your details to receive your personalized operations efficiency report with specific recommendations for your business.</p>
+                
+                <div class="space-y-4">
+                    <input type="text" id="firstName" placeholder="First Name" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <input type="email" id="email" placeholder="Email Address" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <input type="text" id="company" placeholder="Company Name" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+
+                <div class="flex gap-3 mt-6">
+                    <button onclick="submitLead()" class="flex-1 bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                        Get My Report - $497
+                    </button>
+                    <button onclick="closeEmailModal()" class="px-4 py-3 text-gray-500 hover:text-gray-700">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let calculationResults = {};
+
+        function calculateOptimization() {
+            const employees = parseFloat(document.getElementById('employees').value) || 0;
+            const avgSalary = parseFloat(document.getElementById('avgSalary').value) || 0;
+            const hoursPerWeek = parseFloat(document.getElementById('hoursPerWeek').value) || 40;
+            const productiveHours = parseFloat(document.getElementById('productiveHours').value) || 0;
+            const overtimeHours = parseFloat(document.getElementById('overtimeHours').value) || 0;
+            const overtimeRate = 1.5;
+
+            if (employees === 0 || avgSalary === 0 || productiveHours === 0) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Calculations
+            const hourlyRate = avgSalary / (52 * hoursPerWeek);
+            const currentProductivityRate = (productiveHours / hoursPerWeek) * 100;
+            const wastedHours = hoursPerWeek - productiveHours;
+            const wastedCostPerEmployee = wastedHours * hourlyRate * 52;
+            const totalWastedCost = wastedCostPerEmployee * employees;
+            
+            const overtimeCostPerEmployee = overtimeHours * hourlyRate * overtimeRate * 52;
+            const totalOvertimeCost = overtimeCostPerEmployee * employees;
+            
+            // Optimization scenarios
+            const optimizedProductivity = Math.min(currentProductivityRate + 15, 85);
+            const potentialSavings = totalWastedCost * 0.3;
+            const overtimeSavings = totalOvertimeCost * 0.4;
+            const totalSavings = potentialSavings + overtimeSavings;
+
+            calculationResults = {
+                currentProductivityRate: currentProductivityRate.toFixed(1),
+                totalWastedCost: totalWastedCost.toFixed(0),
+                totalOvertimeCost: totalOvertimeCost.toFixed(0),
+                optimizedProductivity: optimizedProductivity.toFixed(1),
+                potentialSavings: potentialSavings.toFixed(0),
+                overtimeSavings: overtimeSavings.toFixed(0),
+                totalSavings: totalSavings.toFixed(0),
+                monthlySavings: (totalSavings / 12).toFixed(0),
+                employees: employees,
+                avgSalary: avgSalary
+            };
+
+            displayResults();
+            document.getElementById('valueProposition').style.display = 'block';
+        }
+
+        function displayResults() {
+            const formatCurrency = (amount) => {
+                return new Intl.NumberFormat('en-US', {
+                    style: 'currency',
+                    currency: 'USD',
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 0
+                }).format(amount);
+            };
+
+            const resultsHTML = `
+                <h2 class="text-2xl font-semibold text-gray-900 mb-6 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                    </svg>
+                    Your Optimization Report
+                </h2>
+
+                <div class="space-y-4">
+                    <!-- Current State -->
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                        <h3 class="font-semibold text-red-800 mb-2 flex items-center">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5l-6.928-12c-.77-.833-1.732-.833-2.502 0l-6.928 12c-.77.833.192 2.5 1.732 2.5z"></path>
+                            </svg>
+                            Current Inefficiencies
+                        </h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span>Productivity Rate:</span>
+                                <span class="font-semibold">${calculationResults.currentProductivityRate}%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Cost of Unproductive Time:</span>
+                                <span class="font-semibold text-red-600">
+                                    ${formatCurrency(calculationResults.totalWastedCost)}/year
+                                </span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Overtime Costs:</span>
+                                <span class="font-semibold text-red-600">
+                                    ${formatCurrency(calculationResults.totalOvertimeCost)}/year
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Optimization Potential -->
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                        <h3 class="font-semibold text-green-800 mb-2 flex items-center">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                            Optimization Potential
+                        </h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span>Target Productivity Rate:</span>
+                                <span class="font-semibold">${calculationResults.optimizedProductivity}%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Productivity Savings:</span>
+                                <span class="font-semibold text-green-600">
+                                    ${formatCurrency(calculationResults.potentialSavings)}/year
+                                </span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Overtime Reduction:</span>
+                                <span class="font-semibold text-green-600">
+                                    ${formatCurrency(calculationResults.overtimeSavings)}/year
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Total Savings -->
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <div class="text-center">
+                            <h3 class="font-semibold text-blue-800 mb-2">Total Annual Savings Potential</h3>
+                            <div class="text-3xl font-bold text-blue-600 mb-1">
+                                ${formatCurrency(calculationResults.totalSavings)}
+                            </div>
+                            <div class="text-sm text-blue-600">
+                                (${formatCurrency(calculationResults.monthlySavings)}/month)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('resultsContainer').innerHTML = resultsHTML;
+        }
+
+        function showEmailCapture() {
+            document.getElementById('emailModal').style.display = 'flex';
+        }
+
+        function closeEmailModal() {
+            document.getElementById('emailModal').style.display = 'none';
+        }
+
+        function submitLead() {
+            const firstName = document.getElementById('firstName').value;
+            const email = document.getElementById('email').value;
+            const company = document.getElementById('company').value;
+
+            if (!firstName || !email || !company) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // Here you would normally send this data to your email system
+            // For now, we'll just redirect to your sales page
+            alert(`Thanks ${firstName}! Redirecting you to get your custom assessment report...`);
+            
+            // Replace this URL with your actual sales page
+            window.location.href = 'https://your-sales-page.com?savings=' + calculationResults.totalSavings + '&company=' + encodeURIComponent(company);
+        }
+    </script>
+</body>
+</html>
